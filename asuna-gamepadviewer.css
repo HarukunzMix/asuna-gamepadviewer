@@ -1,0 +1,77 @@
+﻿@import url("https://philipbry.github.io/dualsense_skin.css");
+
+/* Scarlet-pink Asuna-inspired effects for Gamepad Viewer’s .controller.ds4 skin. */
+body {
+  background-color: transparent !important;
+  background-image:
+    radial-gradient(ellipse at 50% 52%, rgba(255, 74, 164, .2), transparent 57%),
+    radial-gradient(ellipse at 50% 48%, rgba(127, 192, 255, .1), transparent 72%) !important;
+}
+
+.controller.ds4 {
+  position: relative;
+  isolation: isolate;
+  animation: asuna-controller-glow 4.2s ease-in-out infinite;
+}
+
+.controller.ds4::before,
+.controller.ds4::after {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  content: "";
+}
+
+.controller.ds4::before {
+  background-image:
+    radial-gradient(ellipse 4px 8px at 10% 23%, rgba(255, 201, 232, .8) 0 36%, transparent 100%),
+    radial-gradient(ellipse 4px 7px at 17% 72%, rgba(255, 113, 188, .68) 0 36%, transparent 100%),
+    radial-gradient(ellipse 3px 6px at 24% 84%, rgba(255, 230, 246, .72) 0 36%, transparent 100%),
+    radial-gradient(ellipse 4px 8px at 89% 25%, rgba(255, 201, 232, .8) 0 36%, transparent 100%),
+    radial-gradient(ellipse 3px 7px at 82% 75%, rgba(255, 113, 188, .72) 0 36%, transparent 100%),
+    radial-gradient(ellipse 4px 7px at 93% 61%, rgba(255, 230, 246, .7) 0 36%, transparent 100%);
+  opacity: .8;
+  animation: asuna-petal-shimmer 3.6s ease-in-out infinite;
+}
+
+.controller.ds4::after {
+  inset: 4% 5% 5%;
+  border: 1px solid rgba(255, 158, 211, .35);
+  border-radius: 38% 38% 30% 30% / 24% 24% 22% 22%;
+  box-shadow: inset 0 0 18px rgba(255, 93, 177, .12), 0 0 15px rgba(255, 84, 169, .2);
+  opacity: .8;
+  animation: asuna-sigil 6s ease-in-out infinite;
+}
+
+.controller.ds4 .button.pressed,
+.controller.ds4 .face.pressed,
+.controller.ds4 .stick.pressed,
+.controller.ds4 .bumper.pressed,
+.controller.ds4 .trigger.pressed,
+.controller.ds4 .touchpad.pressed {
+  filter: drop-shadow(0 0 6px rgba(255, 83, 169, .95));
+}
+
+@keyframes asuna-controller-glow {
+  0%, 100% { filter: drop-shadow(0 0 5px rgba(255, 111, 184, .48)) drop-shadow(0 0 14px rgba(248, 66, 160, .18)); }
+  50% { filter: drop-shadow(0 0 10px rgba(255, 151, 207, .8)) drop-shadow(0 0 25px rgba(248, 66, 160, .38)); }
+}
+
+@keyframes asuna-petal-shimmer {
+  0%, 100% { opacity: .36; transform: translateY(2px) rotate(-1deg); }
+  50% { opacity: .95; transform: translateY(-3px) rotate(1deg); }
+}
+
+@keyframes asuna-sigil {
+  0%, 100% { opacity: .38; transform: scale(.995); }
+  50% { opacity: .78; transform: scale(1.005); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .controller.ds4,
+  .controller.ds4::before,
+  .controller.ds4::after {
+    animation: none;
+  }
+}
